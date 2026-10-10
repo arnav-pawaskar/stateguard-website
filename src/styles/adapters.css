@@ -1,0 +1,97 @@
+/* Adapters — what ships today and what is on the way. */
+
+/* The hero pill jumps here; keep the sticky nav off the eyebrow when it lands. */
+.sg-adapters {
+  scroll-margin-top: 32px;
+}
+
+.sg-adapters__head {
+  max-width: 620px;
+  margin-bottom: 40px;
+}
+
+.sg-adapters__head .sg-h2 {
+  text-wrap: balance;
+}
+
+.sg-adapters__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+}
+
+.sg-adapter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px;
+  overflow: hidden;
+}
+
+/* Not shipped yet: a dashed outline and no hairline, so it reads as a reserved
+   slot rather than a finished feature. Text stays full-contrast. */
+.sg-adapter--soon {
+  background: transparent;
+  border: 1px dashed var(--border-2);
+}
+
+.sg-adapter__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sg-adapter__name {
+  margin: 0;
+  font-family: var(--disp);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sg-adapter__body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+/* margin-top: auto pins the footer line to the card bottom, so both cards'
+   footers align however long their body copy runs */
+.sg-adapter__install {
+  margin-top: auto;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--code-fg);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.sg-adapter__link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 14.5px;
+  font-weight: 600;
+  /* the 9px install line sits in a box; match its height so footers align */
+  padding: 9px 0;
+}
+
+.sg-adapter__link span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.sg-adapter__link:hover span {
+  transform: translateX(2px);
+}

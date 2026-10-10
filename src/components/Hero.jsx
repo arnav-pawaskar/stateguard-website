@@ -92,23 +92,34 @@ export function Hero() {
       <div aria-hidden="true" className="sg-hero__watermark" />
       <div className="sg-container sg-hero__grid">
         <div className="sg-hero__copy">
-          <LoadIn step={0} as="div" className="sg-hero__pill">
+          <LoadIn step={0} as="a" href="#adapters" className="sg-hero__announce">
+            <span className="sg-badge sg-badge--soon">
+              <span aria-hidden="true" className="sg-badge__dot" />
+              Soon
+            </span>
+            MCP adapter
+            <span aria-hidden="true" className="sg-hero__announce-arrow">
+              →
+            </span>
+          </LoadIn>
+
+          <LoadIn step={1} as="div" className="sg-hero__pill">
             <span aria-hidden="true" className="sg-hero__pill-dot" />
             Runtime contract reliability · Python
           </LoadIn>
 
-          <LoadIn step={1} as="h1" className="sg-hero__h1">
+          <LoadIn step={2} as="h1" className="sg-hero__h1">
             <span className="sg-hero__shimmer">Self-healing</span> contracts for
             AI&nbsp;pipelines.
           </LoadIn>
 
-          <LoadIn step={2} as="p" className="sg-hero__sub">
+          <LoadIn step={3} as="p" className="sg-hero__sub">
             StateGuard sits between your LLM&apos;s output and your typed schema — catching
             field drift and type mismatches, then repairing them automatically before they
             crash your agents.
           </LoadIn>
 
-          <LoadIn step={3} className="sg-hero__ctas">
+          <LoadIn step={4} className="sg-hero__ctas">
             <a href="#install" className="sg-btn sg-btn--primary">
               Get started <span aria-hidden="true">→</span>
             </a>
@@ -120,12 +131,12 @@ export function Hero() {
             </GitHubLink>
           </LoadIn>
 
-          <LoadIn step={4} style={{ display: 'block' }}>
+          <LoadIn step={5} style={{ display: 'block' }}>
             <InstallBox id="hero" />
           </LoadIn>
         </div>
 
-        <LoadIn step={3} className="sg-hero__terminal-col">
+        <LoadIn step={4} className="sg-hero__terminal-col">
           <RepairTerminal />
         </LoadIn>
       </div>

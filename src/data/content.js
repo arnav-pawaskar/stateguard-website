@@ -25,12 +25,28 @@ export const FEATURES = [
   {
     icon: '∅',
     title: 'Zero core dependencies',
-    body: 'The core ships with no runtime deps. Add the optional Pydantic adapter only if you use it.',
+    body: 'The core ships with no runtime deps. Add an optional adapter only if you use it.',
   },
   {
     icon: '≣',
     title: 'Local audit trail',
     body: 'Every repair is appended to ~/.stateguard/repairs.jsonl for inspectable, local history.',
+  },
+];
+
+/* `install` is the extra's pip spec; null means the adapter hasn't shipped. */
+export const ADAPTERS = [
+  {
+    name: 'Pydantic',
+    status: 'live',
+    body: 'Use the Pydantic models you already have as the contract. Repaired payloads come back as model instances.',
+    install: 'sguard[pydantic]',
+  },
+  {
+    name: 'MCP',
+    status: 'soon',
+    body: 'First-class support for Model Context Protocol pipelines.',
+    install: null,
   },
 ];
 
