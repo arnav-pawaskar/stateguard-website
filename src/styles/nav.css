@@ -212,3 +212,18 @@
   text-align: right;
   font-weight: 500;
 }
+
+/* The install command is long while it points at GitHub; show as much as fits
+   and let the button copy the whole thing. */
+.sg-navcopy__cmd {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .sg-navcopy__cmd {
+    max-width: 120px;
+  }
+}

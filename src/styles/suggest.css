@@ -1,5 +1,4 @@
-/* Suggestion box — the landing-page band, and the /suggest page that holds the
-   embedded Google Form. */
+/* "Tell us what happened" — the landing-page band and the /suggest page. */
 
 /* ---------- landing band ---------- */
 
@@ -62,48 +61,6 @@
   font-weight: 700;
 }
 
-.sg-suggestpage__meta {
-  border-left: 2px solid var(--accent);
-  padding-left: 16px;
-  margin-bottom: 34px;
-}
-
-.sg-suggestpage__meta p {
-  margin: 0;
-  max-width: 620px;
-  font-size: 14px;
-  line-height: 1.6;
-  /* --fg-2, not --fg-3: this is the disclosure about what happens to the
-     visitor's name and email. --fg-3 measures 3.45:1 light / 3.66:1 dark, which
-     fails AA for body text — the wrong place to be unreadable. */
-  color: var(--fg-2);
-}
-
-/* The frame is a Google Form: cross-origin, so it is white in both themes and no
-   CSS of ours reaches inside it. Committing to a light card — padded, rounded,
-   lifted — makes that read as an inset document rather than a broken surface.
-   The white here is deliberate and must NOT become a theme token. */
-.sg-suggestpage__frame {
-  /* Google maxes the form's own content at 640px regardless of frame width, so a
-     full 1000px card would leave it floating in ~180px of white on each side.
-     800px keeps the card hugging the form with an even gutter. */
-  max-width: 800px;
-  margin: 0 auto;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 8px;
-  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.6);
-  /* clips the frame's own square corners to the card's radius */
-  overflow: hidden;
-}
-
-.sg-suggestpage__iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-}
-
 .sg-suggestpage__foot {
   display: flex;
   flex-wrap: wrap;
@@ -118,7 +75,5 @@
   max-width: 560px;
   font-size: 13.5px;
   line-height: 1.6;
-  /* also --fg-2: this is the recovery path when a blocker kills the iframe, so it
-     has to be readable precisely when the page looks broken */
   color: var(--fg-2);
 }

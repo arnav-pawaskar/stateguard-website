@@ -1,4 +1,4 @@
-/* How it works — flow diagram with the auto-cycling repair engine. */
+/* How it works — client → relay → server flow diagram. */
 
 .sg-how__head {
   text-align: center;
@@ -24,19 +24,11 @@
   min-width: 132px;
 }
 
-.sg-how__node--validated {
-  border-color: rgba(61, 220, 151, 0.35);
-}
-
 .sg-how__nodelabel {
   font-family: var(--mono);
   font-size: 11px;
   color: var(--fg-3);
   margin-bottom: 5px;
-}
-
-.sg-how__node--validated .sg-how__nodelabel {
-  color: var(--green);
 }
 
 .sg-how__nodename {
@@ -48,11 +40,7 @@
   font-size: 20px;
 }
 
-.sg-how__arrow--out {
-  color: var(--green);
-}
-
-/* ---------- repair engine ---------- */
+/* ---------- the relay box ---------- */
 
 .sg-how__engine {
   position: relative;
@@ -67,7 +55,7 @@
 .sg-how__enginelabel {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--accent);
+  color: var(--code-accent);
   margin-bottom: 13px;
   text-align: center;
   letter-spacing: 0.08em;
@@ -94,9 +82,9 @@
 
 .sg-how__chip.is-active {
   background: var(--grad-soft);
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 0 0 24px -8px var(--accent);
+  border-color: var(--code-accent);
+  color: var(--code-accent);
+  box-shadow: 0 0 24px -8px var(--code-accent);
 }
 
 .sg-how__caption {

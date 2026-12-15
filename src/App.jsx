@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CopyProvider, MotionProvider } from './context.jsx';
+import { CopyProvider, MotionProvider, useIsoLayoutEffect } from './context.jsx';
 import { Atmosphere } from './components/Atmosphere.jsx';
 import { Nav } from './components/Nav.jsx';
 import { Footer } from './components/Footer.jsx';
@@ -7,75 +7,78 @@ import { Landing } from './pages/Landing.jsx';
 import { Docs } from './pages/Docs.jsx';
 import { Suggest } from './pages/Suggest.jsx';
 import { DOCS_PATH, SUGGEST_PATH } from './constants.js';
-import { useRoute } from './router.jsx';
+import { ROUTE_META } from './routes.js';
+import { RouteProvider, useRoute } from './router.jsx';
 
 const THEME_KEY = 'stateguard-theme';
 
-/* Route table. Unknown paths fall back to the landing page, which is also what
-   the host's history rewrite serves them. */
-const PAGES = {
-  '/': { title: 'StateGuard — Self-healing contracts for AI pipelines', view: Landing },
-  [DOCS_PATH]: { title: 'Docs — coming soon · StateGuard', view: Docs },
-  [SUGGEST_PATH]: { title: 'Suggest a repair · StateGuard', view: Suggest },
+const VIEWS = {
+  '/': Landing,
+  [DOCS_PATH]: Docs,
+  [SUGGEST_PATH]: Suggest,
 };
 
-function readStoredTheme() {
-  try {
-    const stored = localStorage.getItem(THEME_KEY);
-    if (stored === 'dark' || stored === 'light') return stored;
-  } catch {
-    /* storage blocked (private mode, disabled cookies) — fall through */
-  }
-  return 'light';
-}
-
-export default function App() {
-  // dark-mode-first design, but the page loads in light by default
-  const [theme, setTheme] = useState(readStoredTheme);
+function Shell() {
+  /* 'light' on the server and on the first client render, so hydration matches
+     the prerendered HTML. public/theme-init.js has already put the stored theme
+     on <html> before first paint; this just catches React's state up to it. */
+  const [theme, setTheme] = useState('light');
   const route = useRoute();
+  const View = VIEWS[route];
 
-  const page = PAGES[route] ?? PAGES['/'];
+  useIsoLayoutEffect(() => {
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  }, []);
 
   useEffect(() => {
-    document.title = page.title;
-  }, [page]);
+    document.title = ROUTE_META[route].title;
+  }, [route]);
 
-  // theme + accent live on <html> so the background paints edge to edge
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      /* non-fatal — the toggle still works for this session */
-    }
-  }, [theme]);
-
-  const toggleTheme = useCallback(
-    () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
-    [],
-  );
+  // Written in the handler, not an effect: an effect would also run on mount
+  // with the initial 'light' and clobber a stored dark preference.
+  const toggleTheme = useCallback(() => {
+    setTheme((t) => {
+      const next = t === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        /* non-fatal — the toggle still works for this session */
+      }
+      return next;
+    });
+  }, []);
 
   return (
-    <MotionProvider>
-      <CopyProvider>
-        <div id="top" className="sg-root">
-          {/* First thing in the tab order — otherwise every page starts with the
-              wordmark, four nav links, the theme toggle and the copy button. */}
-          <a href="#sg-main" className="sg-skip">
-            Skip to content
-          </a>
-          <Atmosphere />
-          <div className="sg-content">
-            <Nav theme={theme} onToggleTheme={toggleTheme} />
-            {/* tabIndex -1 so the skip link can actually move focus here, not just
-                scroll — Safari and Firefox will not focus a plain <main>. */}
-            <main id="sg-main" tabIndex={-1}>
-              <page.view />
-            </main>
-            <Footer />
-          </div>
-        </div>
-      </CopyProvider>
-    </MotionProvider>
+    <div id="top" className="sg-root">
+      {/* First thing in the tab order — otherwise every page starts with the
+          wordmark, the nav links, the theme toggle and the copy button. */}
+      <a href="#sg-main" className="sg-skip">
+        Skip to content
+      </a>
+      <Atmosphere />
+      <div className="sg-content">
+        <Nav theme={theme} onToggleTheme={toggleTheme} />
+        {/* tabIndex -1 so the skip link can actually move focus here, not just
+            scroll — Safari and Firefox will not focus a plain <main>. */}
+        <main id="sg-main" tabIndex={-1}>
+          <View />
+        </main>
+        <Footer />
+      </div>
+    </div>
+  );
+}
+
+/** `path` is only passed when prerendering; the browser reads location. */
+export default function App({ path = null }) {
+  return (
+    <RouteProvider path={path}>
+      <MotionProvider>
+        <CopyProvider>
+          <Shell />
+        </CopyProvider>
+      </MotionProvider>
+    </RouteProvider>
   );
 }

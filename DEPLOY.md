@@ -1,5 +1,29 @@
 # Deploying the StateGuard site
 
+> **Update, December 2026 — relay-first rebuild.** The site was rewritten around
+> StateGuard's MCP relay. Several items below are now superseded:
+>
+> - **Domain.** The site origin is `https://stateguard.vercel.app` (in
+>   `src/constants.js`, `index.html` and `public/robots.txt`). `stateguard.dev`
+>   belongs to an unrelated project; never point canonical / `og:url` at it.
+> - **Social card.** `public/og.png` (1200×630) exists; `twitter:card` is
+>   `summary_large_image` (item 0.5 is done).
+> - **Suggestion form.** `/suggest` is now "Tell us what happened" and links to the
+>   GitHub field-report template and Discussions. The Google Form is a plain
+>   secondary link, no longer embedded, so the iframe height and `frame-src` notes
+>   below no longer apply.
+> - **CSP** is shipped in `vercel.json` with `script-src 'self'` (the theme script
+>   moved to `public/theme-init.js`) and `frame-src 'none'`. The old hash never
+>   matched: `scripts/csp-hash.py` dropped the script's leading newline. That
+>   script is gone.
+> - **`--fg-3` contrast** is fixed in `tokens.css`; the light-theme teal is darker to
+>   meet AA.
+> - **Prerendering.** `npm run build` writes static HTML for every route plus
+>   `sitemap.xml` (see README).
+> - **Checklist changes:** check `/#try` rather than `/#install`; the hero no longer
+>   has a `SUCCESS` state; and the Google Form end-to-end test is no longer a launch
+>   gate.
+
 Static SPA: `npm run build` → `dist/` (index.html + hashed `assets/`). No server,
 no API, no secrets, no runtime env vars. Any static host works. This plan assumes
 **Vercel**; Netlify and Cloudflare Pages equivalents are in [Appendix A](#appendix-a--other-hosts).

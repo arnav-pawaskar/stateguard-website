@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { PIP_INSTALL } from '../config/install.js';
 import { useCopy } from '../context.jsx';
 import { DOCS_PATH } from '../constants.js';
 import { GitHubLink, RouteLink, useAnchor } from '../router.jsx';
@@ -53,7 +54,7 @@ export function Nav({ theme, onToggleTheme }) {
           <RouteLink to={DOCS_PATH}>Docs</RouteLink>
           <GitHubLink>GitHub</GitHubLink>
           <a href={anchor('#how')}>How it works</a>
-          <a href={anchor('#install')}>Install</a>
+          <a href={anchor('#try')}>Try it</a>
         </nav>
 
         <div className="sg-nav__controls">
@@ -69,13 +70,17 @@ export function Nav({ theme, onToggleTheme }) {
           <button
             type="button"
             className="sg-navcopy"
-            onClick={() => copy('nav')}
-            aria-label="Copy pip install command"
+            onClick={() => copy('nav', PIP_INSTALL)}
+            aria-label={`Copy install command: ${PIP_INSTALL}`}
+            title={PIP_INSTALL}
           >
             <span className="sg-navcopy__prompt" aria-hidden="true">
               $
             </span>
-            <span>pip install sguard</span>
+            {/* Full command, clipped with an ellipsis in CSS; the button copies all of it. */}
+            <span className="sg-navcopy__cmd" aria-hidden="true">
+              {PIP_INSTALL}
+            </span>
             <span className="sg-navcopy__label">{copied === 'nav' ? 'copied' : 'copy'}</span>
           </button>
         </div>

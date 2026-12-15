@@ -1,20 +1,42 @@
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { GITHUB_URL } from './constants.js';
+import { ROUTES } from './routes.js';
 
-/* A ~40-line client-side router. The site is two pages; pulling in a routing
-   library for that would cost more than it explains. */
+/* A small client-side router. The site is three pages; pulling in a routing
+   library for that would cost more than it explains.
+
+   Every route is also prerendered to static HTML at build time
+   (scripts/prerender.mjs), so the server renders with an explicit path from
+   RouteProvider instead of reading `window`. */
 
 const normalize = (p) => {
   const trimmed = p.replace(/\/+$/, '');
   return trimmed === '' ? '/' : trimmed;
 };
 
-/** Current pathname, kept in sync with history navigation. */
+/* Unknown paths are served the landing page (by the host's catch-all rewrite),
+   so they resolve to '/' here too — otherwise anchors and the page would differ
+   between the served HTML and the hydrated app. */
+const resolve = (p) => {
+  const n = normalize(p);
+  return ROUTES.includes(n) ? n : '/';
+};
+
+const InitialPath = createContext(null);
+
+export function RouteProvider({ path, children }) {
+  return <InitialPath.Provider value={path}>{children}</InitialPath.Provider>;
+}
+
+/** Current route, kept in sync with history navigation. */
 export function useRoute() {
-  const [path, setPath] = useState(() => normalize(window.location.pathname));
+  const initial = useContext(InitialPath);
+  const [path, setPath] = useState(() =>
+    resolve(initial ?? (typeof window === 'undefined' ? '/' : window.location.pathname)),
+  );
 
   useEffect(() => {
-    const onPop = () => setPath(normalize(window.location.pathname));
+    const onPop = () => setPath(resolve(window.location.pathname));
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);

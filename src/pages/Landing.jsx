@@ -1,11 +1,12 @@
 import { Hero } from '../components/Hero.jsx';
 import { Problem } from '../components/Problem.jsx';
 import { HowItWorks } from '../components/HowItWorks.jsx';
-import { Features } from '../components/Features.jsx';
-import { Adapters } from '../components/Adapters.jsx';
-import { Showcase } from '../components/Showcase.jsx';
-import { SuggestionCTA } from '../components/SuggestionCTA.jsx';
-import { FinalCTA } from '../components/FinalCTA.jsx';
+import { TryIt } from '../components/TryIt.jsx';
+import { Limits } from '../components/Limits.jsx';
+import { Evidence } from '../components/Evidence.jsx';
+import { StartHere } from '../components/StartHere.jsx';
+import { ContractRepair } from '../components/ContractRepair.jsx';
+import { FieldReport } from '../components/FieldReport.jsx';
 
 export function Landing() {
   return (
@@ -13,11 +14,12 @@ export function Landing() {
       <Hero />
       <Problem />
       <HowItWorks />
-      <Features />
-      <Adapters />
-      <Showcase />
-      <SuggestionCTA />
-      <FinalCTA />
+      <TryIt />
+      <Limits />
+      <Evidence />
+      <StartHere />
+      <ContractRepair />
+      <FieldReport />
     </>
   );
 }

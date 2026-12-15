@@ -1,5 +1,6 @@
 import {
   CHANGELOG_URL,
+  DISCUSSIONS_URL,
   DOCS_PATH,
   ISSUES_URL,
   LICENSE_URL,
@@ -17,7 +18,8 @@ export function Footer() {
       links: [
         { label: 'Docs', to: DOCS_PATH },
         { label: 'How it works', href: anchor('#how') },
-        { label: 'Install', href: anchor('#install') },
+        { label: 'Try it', href: anchor('#try') },
+        { label: 'Tell us what happened', to: SUGGEST_PATH },
       ],
     },
     {
@@ -26,12 +28,12 @@ export function Footer() {
         { label: 'GitHub', github: true },
         { label: 'Changelog', external: CHANGELOG_URL },
         { label: 'Issues', external: ISSUES_URL },
-        { label: 'Suggest a repair', to: SUGGEST_PATH },
+        { label: 'Discussions', external: DISCUSSIONS_URL },
       ],
     },
     {
       title: 'Legal',
-      links: [{ label: 'License', external: LICENSE_URL }],
+      links: [{ label: 'License (Apache-2.0)', external: LICENSE_URL }],
     },
   ];
 
@@ -41,13 +43,11 @@ export function Footer() {
         <div className="sg-footer__grid">
           <div>
             <Wordmark small className="sg-footer__brand" />
-            <p className="sg-footer__tagline">
-              Self-healing runtime contracts for AI systems.
-            </p>
+            <p className="sg-footer__tagline">Safe retries for MCP tool calls.</p>
           </div>
 
           {COLUMNS.map((col) => (
-            <div key={col.title}>
+            <nav key={col.title} aria-label={col.title}>
               <div className="sg-footer__coltitle">{col.title}</div>
               <div className="sg-footer__links">
                 {col.links.map((link) => {
@@ -75,7 +75,7 @@ export function Footer() {
                   );
                 })}
               </div>
-            </div>
+            </nav>
           ))}
         </div>
 
