@@ -5,15 +5,6 @@
   scroll-margin-top: 32px;
 }
 
-.sg-adapters__head {
-  max-width: 620px;
-  margin-bottom: 40px;
-}
-
-.sg-adapters__head .sg-h2 {
-  text-wrap: balance;
-}
-
 .sg-adapters__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
@@ -32,20 +23,6 @@
   overflow: hidden;
 }
 
-/* Not shipped yet: a dashed outline and no hairline, so it reads as a reserved
-   slot rather than a finished feature. Text stays full-contrast. */
-.sg-adapter--soon {
-  background: transparent;
-  border: 1px dashed var(--border-2);
-}
-
-.sg-adapter__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 .sg-adapter__name {
   margin: 0;
   font-family: var(--disp);
@@ -59,23 +36,6 @@
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--fg-2);
-}
-
-/* margin-top: auto pins the footer line to the card bottom, so both cards'
-   footers align however long their body copy runs */
-.sg-adapter__install {
-  margin-top: auto;
-  align-self: flex-start;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: nowrap;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--code-fg);
-  background: var(--code-bg);
-  border: 1px solid var(--code-border);
-  border-radius: 10px;
-  padding: 9px 12px;
 }
 
 .sg-adapter__link {

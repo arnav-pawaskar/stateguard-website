@@ -1,4 +1,4 @@
-/* Hero — copy on the left, the live repair terminal on the right. */
+/* Hero — copy on the left, the one-call code card on the right. */
 
 .sg-hero {
   padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 6vw, 72px);
@@ -44,43 +44,6 @@
 .sg-hero__terminal-col {
   flex: 1 1 400px;
   min-width: min(100%, 340px);
-}
-
-/* ---------- announcement pill ---------- */
-
-/* Sits directly above the eyebrow pill. `flex` + `fit-content` rather than
-   inline-flex so the two pills always stack instead of sharing a line. */
-.sg-hero__announce {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: fit-content;
-  max-width: 100%;
-  margin-bottom: 10px;
-  padding: 4px 14px 4px 4px;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--fg);
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  transition: border-color 0.2s, opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.sg-hero__announce:hover {
-  color: var(--fg);
-  border-color: var(--border-2);
-}
-
-.sg-hero__announce-arrow {
-  color: var(--fg-3);
-  transition: transform 0.2s, color 0.2s;
-}
-
-.sg-hero__announce:hover .sg-hero__announce-arrow {
-  color: var(--accent);
-  transform: translateX(2px);
 }
 
 /* ---------- eyebrow pill ---------- */
@@ -144,7 +107,7 @@
   margin-bottom: 26px;
 }
 
-/* ---------- repair terminal ---------- */
+/* ---------- code card (see .sg-call in sections.css) ---------- */
 
 .sg-term {
   position: relative;
@@ -199,24 +162,7 @@
   margin-left: 8px;
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--fg-3);
-}
-
-.sg-term__json {
-  padding: 22px 22px 8px;
-  font-family: var(--mono);
-  font-size: 14.5px;
-  line-height: 1.85;
-  color: var(--code-fg);
-}
-
-.sg-term__indent {
-  padding-left: 20px;
-}
-
-/* the two values that morph between PENDING and SUCCESS */
-.sg-term__morph {
-  transition: color 0.5s ease;
+  color: var(--code-fg-2);
 }
 
 .sg-term__foot {
@@ -243,14 +189,8 @@
   border-radius: 999px;
   transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
   background: rgba(255, 255, 255, 0.04);
-  color: var(--fg-3);
+  color: var(--code-fg-2);
   border: 1px solid var(--code-border);
-}
-
-.sg-term__status.is-success {
-  background: rgba(61, 220, 151, 0.12);
-  color: var(--green);
-  border-color: rgba(61, 220, 151, 0.4);
 }
 
 .sg-term__status-dot {
@@ -263,7 +203,7 @@
 .sg-term__replay {
   font-family: var(--mono);
   font-size: 11.5px;
-  color: var(--fg-3);
+  color: var(--code-fg-2);
   background: transparent;
   border: 1px solid var(--code-border-2);
   border-radius: 8px;
@@ -277,30 +217,3 @@
   border-color: var(--code-fg-2);
 }
 
-.sg-term__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-  transition: opacity 0.5s ease;
-  opacity: 0.25;
-}
-
-.sg-term__chips.is-success {
-  opacity: 1;
-}
-
-.sg-term__chip {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--code-fg);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--code-border);
-  border-radius: 8px;
-  padding: 4px 9px;
-}
-
-.sg-term__chip strong {
-  color: var(--accent);
-  font-weight: 400;
-}

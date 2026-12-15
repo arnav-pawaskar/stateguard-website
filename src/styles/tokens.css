@@ -15,7 +15,8 @@
 
   --fg: #edeff6;
   --fg-2: #98a0b6;
-  --fg-3: #616982;
+  /* AA: 4.9–5.6:1 on --bg/--bg-2/--bg-3 (was #616982 at 3.6:1) */
+  --fg-3: #80879b;
 
   --accent: #22e0c4;
   --accent-2: #8b7bff;
@@ -26,7 +27,8 @@
   --glow: rgba(34, 224, 196, 0.16);
   --glow-2: rgba(139, 123, 255, 0.18);
 
-  /* reserved strictly for repair-success / error-before states */
+  /* success / failure colours for page surfaces (code surfaces use --code-red
+     and --code-green below, which do not flip with the theme) */
   --green: #3ddc97;
   --red: #ff6b6b;
 
@@ -39,12 +41,18 @@
      disappears. Same reasoning that keeps --code-fg light. */
   --code-fg-2: #98a0b6;
   --code-border-2: rgba(255, 255, 255, 0.17);
+  /* Accent for text ON a code surface. Fixed for the same reason: the light
+     theme's --accent is tuned for light backgrounds (3.5:1 on --code-bg). */
+  --code-accent: #22e0c4;
+  --code-red: #ff6b6b;
+  --code-green: #3ddc97;
 
   --tok-key: #ff86c0;
   --tok-str: #a6e07a;
   --tok-fn: #7db4ff;
   --tok-num: #f6a06a;
-  --tok-com: #5c6377;
+  /* AA on --code-bg: 5.3:1 (was #5c6377 at 3.3:1 — comments carry meaning) */
+  --tok-com: #7d849b;
   --tok-punct: #8b93a9;
 
   --grid: rgba(255, 255, 255, 0.04);
@@ -62,13 +70,16 @@
 
   --fg: #171410;
   --fg-2: #565044;
-  --fg-3: #8a8474;
+  /* AA: 4.5–5.2:1 on the light backgrounds (was #8a8474 at 3.3:1) */
+  --fg-3: #6e695c;
 
-  --accent: #0b9c86;
+  /* AA: #087564 is 5.0:1 on --bg and 5.6:1 under white button text. The
+     previous #0b9c86 was 3.1:1 — below AA for every teal link and label. */
+  --accent: #087564;
   --accent-2: #6d4bd6;
   --accent-fg: #ffffff;
 
-  --grad: linear-gradient(105deg, #0b9c86, #6d4bd6);
+  --grad: linear-gradient(105deg, #087564, #6d4bd6);
   --grad-soft: linear-gradient(105deg, rgba(11, 156, 134, 0.12), rgba(109, 75, 214, 0.12));
   --glow: rgba(11, 156, 134, 0.14);
   --glow-2: rgba(109, 75, 214, 0.14);

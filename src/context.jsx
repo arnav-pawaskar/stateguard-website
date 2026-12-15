@@ -1,21 +1,35 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+
+/* useLayoutEffect on the client (so a state correction lands before first
+   paint), a no-op on the server, where layout effects never run anyway. */
+export const useIsoLayoutEffect = typeof window === 'undefined' ? () => {} : useLayoutEffect;
 
 /* ---------------------------------------------------------------- motion --
    One source of truth for `prefers-reduced-motion`. When it's set we skip the
    JS-driven reveals and loops entirely (the CSS also kills every animation),
-   so the page renders in its final state with no movement at all. */
+   so the page renders in its final state with no movement at all.
+
+   Starts false on BOTH server and client so hydration matches the prerendered
+   HTML, then corrects itself before paint. Under reduced motion the CSS already
+   shows .sg-reveal / .sg-load content, so that first frame is never hidden. */
 
 const MotionContext = createContext(false);
 
 export function MotionProvider({ children }) {
-  const [reduce, setReduce] = useState(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+  const [reduce, setReduce] = useState(false);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     if (!window.matchMedia) return undefined;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduce(mq.matches);
     const onChange = (e) => setReduce(e.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -29,10 +43,8 @@ export function useReducedMotion() {
 }
 
 /* ------------------------------------------------------------------ copy --
-   The three install-command copy buttons (nav, hero, CTA) share one "which
-   button fired last" slot so only that button shows its transient label. */
-
-export const INSTALL_COMMAND = 'pip install "sguard[pydantic]"';
+   Every copy button on a page shares one "which button fired last" slot, so
+   only that button shows its transient "copied" label. */
 
 const CopyContext = createContext({ copied: null, copy: () => {} });
 
@@ -40,9 +52,9 @@ export function CopyProvider({ children }) {
   const [copied, setCopied] = useState(null);
   const timer = useRef(null);
 
-  const copy = useCallback((id) => {
+  const copy = useCallback((id, text) => {
     try {
-      navigator.clipboard?.writeText(INSTALL_COMMAND);
+      navigator.clipboard?.writeText(text);
     } catch {
       /* clipboard unavailable (insecure context, denied permission) — the
          label still confirms the interaction, which is the useful part */

@@ -1,74 +1,60 @@
-import {
-  SUGGEST_FORM_EMBED_URL,
-  SUGGEST_FORM_HEIGHT,
-  SUGGEST_FORM_URL,
-} from '../constants.js';
+import { DISCUSSIONS_URL, FIELD_REPORT_URL, SUGGEST_FORM_URL } from '../constants.js';
 import { ExternalLink, RouteLink } from '../router.jsx';
 import { Reveal } from '../components/Reveal.jsx';
 
 /**
- * The suggestion form. Everything outside the iframe is ours; the form itself is
- * a Google Form and cannot be styled — it is cross-origin, so no CSS of ours
- * reaches inside it. Rather than half-fight that, the frame is presented as a
- * deliberate light card so it reads as an inset document instead of a theme that
- * failed to load.
+ * /suggest — "Tell us what happened". Field reports go to a GitHub issue
+ * template, where the maintainers and other users can see them. The old Google
+ * Form stays reachable as a secondary link only.
  */
 export function Suggest() {
   return (
     <section className="sg-section sg-suggestpage">
       <div className="sg-container sg-container--narrow">
         <Reveal className="sg-suggestpage__head">
-          <div className="sg-eyebrow">Suggestion box</div>
+          <div className="sg-eyebrow">Field reports</div>
           <h1 className="sg-suggestpage__h1">
-            Seen drift we <span className="sg-grad-text">don&apos;t handle yet?</span>
+            Tell us <span className="sg-grad-text">what happened.</span>
           </h1>
           <p className="sg-lede">
-            Send us a repair strategy, a field-mismatch pattern, or anything you&apos;d want
-            StateGuard to catch. The most useful thing you can include is the payload that
-            broke and the schema it should have satisfied.
+            Tried StateGuard? Tell us what you wrapped, what StateGuard saw, and what confused
+            you. If it did not fit your case, that report is just as useful.
           </p>
         </Reveal>
 
-        <Reveal className="sg-suggestpage__meta">
-          <p>
-            Submissions go to a Google Form the maintainers read. Nothing is auto-triaged.
-            Your name and email are used to follow up on your suggestion — nothing else, and
-            there is no mailing list.
-          </p>
-        </Reveal>
+        <div className="sg-adapters__grid sg-suggestpage__options">
+          <Reveal className="sg-adapter">
+            <div aria-hidden="true" className="sg-hairline" />
+            <h2 className="sg-adapter__name">Open a field report</h2>
+            <p className="sg-adapter__body">
+              A GitHub issue from the field-report template. A{' '}
+              <code className="sg-mono-inline">stateguard report</code> bundle is masked by
+              default, so you can attach it.
+            </p>
+            <ExternalLink href={FIELD_REPORT_URL} className="sg-btn sg-btn--primary sg-suggestpage__btn">
+              Open a field report <span aria-hidden="true">↗</span>
+            </ExternalLink>
+          </Reveal>
 
-        {/* Deliberately not wrapped in <Reveal>: fading and translating a 1271px
-            cross-origin iframe re-composites the whole subtree for no benefit, and
-            this is the thing the visitor came for — it should not wait on a scroll
-            animation to become usable. */}
-        <div className="sg-suggestpage__frame">
-          <iframe
-            title="StateGuard suggestion form"
-            src={SUGGEST_FORM_EMBED_URL}
-            height={SUGGEST_FORM_HEIGHT}
-            loading="lazy"
-            className="sg-suggestpage__iframe"
-            /* Google's own form JS needs allow-scripts + allow-forms to submit,
-               and allow-same-origin so it can use its own cookies/session — that
-               combination is normally avoided together, since a same-origin
-               sandboxed frame can script its way out of the sandbox, but src is
-               pinned to docs.google.com (never user input), so the frame can only
-               ever be Google's own trusted code. allow-popups covers the form's
-               in-page links (e.g. "Privacy") that open in a new tab; nothing else
-               is granted — no allow-top-navigation, no allow-modals. */
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-          >
-            Loading…
-          </iframe>
+          <Reveal delay={90} className="sg-adapter">
+            <h2 className="sg-adapter__name">Ask a question</h2>
+            <p className="sg-adapter__body">
+              Not sure it applies to your setup, or something is unclear? Questions are
+              welcome in GitHub Discussions.
+            </p>
+            <ExternalLink href={DISCUSSIONS_URL} className="sg-btn sg-btn--secondary sg-suggestpage__btn">
+              Go to Discussions{' '}
+              <span aria-hidden="true" className="sg-btn__ext">
+                ↗
+              </span>
+            </ExternalLink>
+          </Reveal>
         </div>
 
-        {/* Privacy extensions and strict tracking-protection modes block
-            docs.google.com frames outright, and the iframe fails silently when
-            they do. This is the way out of a blank box. */}
         <Reveal className="sg-suggestpage__foot">
           <p className="sg-suggestpage__fallback">
-            Form not loading? Some privacy extensions block embedded Google Forms —{' '}
-            <ExternalLink href={SUGGEST_FORM_URL}>open it in a new tab instead ↗</ExternalLink>
+            Prefer a form?{' '}
+            <ExternalLink href={SUGGEST_FORM_URL}>Use the Google Form instead ↗</ExternalLink>
           </p>
           <RouteLink to="/" className="sg-btn sg-btn--secondary">
             <span aria-hidden="true">←</span> Back to home

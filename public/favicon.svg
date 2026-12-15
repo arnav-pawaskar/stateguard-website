@@ -5,7 +5,7 @@
        against its own tab chrome, not against our page. -->
   <style>
     .ring { stroke: #171410; }
-    .a { stop-color: #0b9c86; }
+    .a { stop-color: #087564; }
     .b { stop-color: #6d4bd6; }
     @media (prefers-color-scheme: dark) {
       .ring { stroke: #edeff6; }

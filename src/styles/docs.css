@@ -37,10 +37,6 @@
   color: var(--fg-2);
 }
 
-.sg-docs__install {
-  margin-bottom: 26px;
-}
-
 .sg-docs__buttons {
   display: flex;
   flex-wrap: wrap;

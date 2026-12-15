@@ -1,28 +1,30 @@
+/* The site's own origin. There is no custom domain yet: stateguard.dev belongs
+   to an unrelated project, so never point canonical / og:url there. If a custom
+   domain is added, change it here, in index.html, and in public/robots.txt
+   (the sitemap is generated from this value at build time). */
+export const SITE_URL = 'https://stateguard.vercel.app';
+
 export const GITHUB_URL = 'https://github.com/dood1ebyte/stateguard';
 export const ISSUES_URL = `${GITHUB_URL}/issues`;
+export const DISCUSSIONS_URL = `${GITHUB_URL}/discussions`;
+export const FIELD_REPORT_URL = `${GITHUB_URL}/issues/new?template=field-report.yml`;
 export const CHANGELOG_URL = `${GITHUB_URL}/blob/main/CHANGELOG.md`;
 export const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
+
+const BLOB = `${GITHUB_URL}/blob/main`;
+export const README_URL = `${GITHUB_URL}#readme`;
+export const readmeSection = (anchor) => `${BLOB}/README.md#${anchor}`;
+export const repoDoc = (path) => `${BLOB}/${path}`;
+
+export const ONBOARDING_URL = repoDoc('docs/runtime/ONBOARDING.md');
+export const COMPAT_MATRIX_URL = repoDoc('docs/runtime/COMPATIBILITY_MATRIX.md');
+export const PHASE2_REPORT_URL = repoDoc('docs/runtime/PHASE2_COMPLETION_REPORT.md');
+export const UV_URL = 'https://docs.astral.sh/uv/';
+
 export const DOCS_PATH = '/docs';
 export const SUGGEST_PATH = '/suggest';
 
-/* The suggestion form is a Google Form, embedded on /suggest. `embedded=true`
-   drops Google's page chrome (but not the form's own title, which is why that
-   title is kept short upstream).
-
-   Cross-origin means the iframe can never report its content height, so this is
-   measured rather than computed. Measured heights for the current 5 questions:
-
-     iframe ≥768px wide → 1211px   (the form maxes its own content at 640px)
-     iframe 520–700px   → 1231px
-     iframe 325–400px   → 1271px   (questions wrap, so it grows)
-
-   Google's own suggested height was 1141, which is short at every width and
-   produces an inner scrollbar. Taking the tallest case means up to 60px of unused
-   white at the bottom on desktop — invisible inside a white card, and far better
-   than a nested scroll area on a page that already scrolls.
-
-   Re-measure if questions are added or removed. */
+/* The old Google Form. Kept only as a secondary "Prefer a form?" link on
+   /suggest; the field-report issue template is the primary channel. */
 export const SUGGEST_FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSf-Bs_hC7trxPATPgjE9OYcYUmtjvK8oC43SEYG_cm6596WIA/viewform';
-export const SUGGEST_FORM_EMBED_URL = `${SUGGEST_FORM_URL}?embedded=true`;
-export const SUGGEST_FORM_HEIGHT = 1271;

@@ -1,7 +1,8 @@
+import { PIP_INSTALL } from '../config/install.js';
 import { useCopy } from '../context.jsx';
 
 /**
- * The copyable `pip install` command, shared by the hero and the final CTA.
+ * One-line copyable pip install, read from src/config/install.js.
  * `id` scopes the transient "copied" label to the button that was clicked.
  */
 export function InstallBox({ id, className = '' }) {
@@ -12,14 +13,14 @@ export function InstallBox({ id, className = '' }) {
       <span className="sg-install__prompt" aria-hidden="true">
         $
       </span>
-      <span className="sg-install__cmd">
-        pip install <span className="tok-str">&quot;sguard[pydantic]&quot;</span>
+      <span className="sg-install__cmd" tabIndex={0}>
+        {PIP_INSTALL}
       </span>
       <button
         type="button"
         className="sg-install__copy"
-        onClick={() => copy(id)}
-        aria-label="Copy install command"
+        onClick={() => copy(id, PIP_INSTALL)}
+        aria-label="Copy pip install command"
       >
         {copied === id ? 'copied ✓' : 'copy'}
       </button>
